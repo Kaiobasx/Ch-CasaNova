@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(cd \"C:\\\\Users\\\\kaioo\\\\OneDrive\\\\Documentos\\\\Ch-CasaNova\" && mkdir -p casa-nova-next/public/tour/extras && cp tour-360/imagens/extras/*.jpg casa-nova-next/public/tour/extras/ && ls casa-nova-next/public/tour/extras/)",
+      "Bash(npx tsc *)",
+      "Bash(npm run *)",
+      "Bash(sed -i 's/rgba\\(142,59,76,\\\\.78\\)/rgba\\(110,36,51,.85\\)/; s/rgba\\(142,59,76,\\\\.98\\)/rgba\\(110,36,51,1\\)/; s/#161A26/#202332/g; s/rgba\\(231,220,199,/rgba\\(245,243,238,/g; s/#E7DCC7/#EFECE3/g; s/#F6EFDF/#F8F6F0/g; s/#C98F9B/#A63A4E/g; s/#1C2B47/#2F3B5F/g; s/#8E3B4C/#6E2433/g' components/Tour360.tsx)",
+      "Bash(sed -i 's/to-\\\\[#3B1620\\\\]/to-[#33101A]/' components/PresentesChamada.tsx)"
+    ]
+  }
+}

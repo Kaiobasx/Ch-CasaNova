@@ -1,0 +1,141 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  /* Luz de vela: brilhos difusos de bordô e marinho sobre o azul-carvão */
+  body {
+    background-color: #121420;
+    background-image:
+      radial-gradient(ellipse 75% 55% at 12% -8%, rgba(110, 36, 51, 0.22), transparent 62%),
+      radial-gradient(ellipse 70% 55% at 90% 108%, rgba(47, 59, 95, 0.3), transparent 62%);
+    background-attachment: fixed;
+  }
+  ::selection {
+    @apply bg-vinho text-champanhe-claro;
+  }
+}
+
+@layer components {
+  .kicker {
+    @apply font-etiqueta text-xs font-bold uppercase tracking-[0.35em] text-vinho-claro;
+  }
+
+  .section-title {
+    @apply font-display text-4xl font-medium leading-tight text-champanhe-claro md:text-5xl;
+  }
+
+  .section-title em {
+    @apply italic font-normal text-vinho-claro;
+  }
+
+  /* Divisor de convite: linha — ornamento — linha */
+  .ornamento {
+    @apply mx-auto my-6 flex max-w-[260px] items-center gap-4 text-sm text-vinho-claro;
+  }
+  .ornamento::before,
+  .ornamento::after {
+    content: '';
+    @apply h-px flex-1 bg-linha;
+  }
+
+  .btn-cta {
+    @apply inline-block cursor-pointer rounded-full border border-vinho-claro/40 bg-vinho px-8 py-3.5
+      font-etiqueta text-sm font-bold uppercase tracking-[0.2em] text-champanhe-claro no-underline
+      transition-all duration-200
+      hover:border-vinho-claro/70 hover:bg-[#8A2E40] hover:shadow-brilho-vinho
+      active:translate-y-px;
+  }
+
+  .btn-secundario {
+    @apply inline-block cursor-pointer rounded-full border border-champanhe/30 bg-transparent px-8 py-3.5
+      font-etiqueta text-sm font-bold uppercase tracking-[0.2em] text-champanhe no-underline
+      transition-all duration-200
+      hover:border-vinho-claro/70 hover:text-vinho-claro
+      active:translate-y-px;
+  }
+
+  .secao {
+    @apply mx-auto max-w-[1160px] px-6 py-14 md:py-20;
+  }
+
+  .secao + .secao {
+    @apply border-t border-linha;
+  }
+
+  /* Revelação ao rolar: os filhos da seção sobem em cascata */
+  .revela > * {
+    opacity: 0;
+    transform: translateY(26px);
+    transition:
+      opacity 0.85s ease,
+      transform 0.85s cubic-bezier(0.19, 0.6, 0.22, 1);
+  }
+  .revela.visivel > * {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .revela.visivel > *:nth-child(2) {
+    transition-delay: 0.12s;
+  }
+  .revela.visivel > *:nth-child(3) {
+    transition-delay: 0.24s;
+  }
+  .revela.visivel > *:nth-child(4) {
+    transition-delay: 0.36s;
+  }
+  .revela.visivel > *:nth-child(n + 5) {
+    transition-delay: 0.48s;
+  }
+
+  /* Entrada do convite (hero) no carregamento da página */
+  .entrada > * {
+    opacity: 0;
+    animation: sobe 0.9s cubic-bezier(0.19, 0.6, 0.22, 1) forwards;
+  }
+  .entrada > *:nth-child(1) {
+    animation-delay: 0.1s;
+  }
+  .entrada > *:nth-child(2) {
+    animation-delay: 0.22s;
+  }
+  .entrada > *:nth-child(3) {
+    animation-delay: 0.34s;
+  }
+  .entrada > *:nth-child(4) {
+    animation-delay: 0.46s;
+  }
+  .entrada > *:nth-child(5) {
+    animation-delay: 0.58s;
+  }
+  .entrada > *:nth-child(6) {
+    animation-delay: 0.7s;
+  }
+  .entrada > *:nth-child(n + 7) {
+    animation-delay: 0.85s;
+  }
+}
+
+@keyframes sobe {
+  from {
+    opacity: 0;
+    transform: translateY(26px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .revela > *,
+  .entrada > * {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+    animation: none !important;
+  }
+}
